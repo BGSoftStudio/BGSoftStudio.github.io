@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -347,9 +346,9 @@
         }
 
         .product-visual strong {
-            font-size: 45px;
+            font-size: 42px;
             color: var(--gold);
-            letter-spacing: -2px;
+            letter-spacing: -1.5px;
         }
 
         .product-visual span {
@@ -374,6 +373,30 @@
         .about-content p {
             color: var(--muted);
             margin-top: 18px;
+        }
+
+        .about-content h3 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-top: 32px;
+            margin-bottom: 10px;
+        }
+
+        .mission-list {
+            list-style: none;
+            text-align: left;
+            max-width: 580px;
+            margin: 16px auto 0;
+            color: var(--muted);
+            display: grid;
+            gap: 8px;
+        }
+
+        .mission-list li::before {
+            content: "•";
+            color: #a27c35;
+            font-weight: bold;
+            margin-right: 10px;
         }
 
         /* CONTACT */
@@ -589,13 +612,14 @@
                 </h2>
 
                 <p class="section-description">
-                   Explore software solutions developed by BGSoft Studio. 
-                We create desktop applications designed to help users complete their tasks more easily, efficiently, and effectively.
-                Each product is developed with a strong focus on usability, functionality, stability, and user experience. 
-                We strive to deliver software that is practical, reliable, and designed around real-world needs.
-                Through our Products page, you can discover applications that are already available, as well as explore upcoming solutions currently under development.
+                    Explore software solutions developed by BGSoft Studio. 
+                    We create desktop applications designed to help users complete their tasks more easily, efficiently, and effectively.
+                    Each product is developed with a strong focus on usability, functionality, stability, and user experience. 
+                    We strive to deliver software that is practical, reliable, and designed around real-world needs.
+                    Through our Products page, you can discover applications that are already available, as well as explore upcoming solutions currently under development.
                 </p>
 
+                <!-- PRODUCT 1: HEIC2JPG Pro -->
                 <article class="product-card">
                     <div>
                         <div class="product-tag">
@@ -618,7 +642,7 @@
                         </ul>
 
                         <a href="heic2jpg-pro.html" class="button button-gold">
-                        View Product Details
+                            View Product Details
                         </a>
                     </div>
 
@@ -627,6 +651,41 @@
                         <span>TO</span>
                         <strong>JPG</strong>
                         <span>IMAGE CONVERTER</span>
+                    </div>
+                </article>
+
+                <!-- PRODUCT 2: MomentMu -->
+                <article class="product-card">
+                    <div>
+                        <div class="product-tag">
+                            NEW RELEASE · WINDOWS
+                        </div>
+
+                        <h3>MomentMu</h3>
+
+                        <p>
+                            A fast Windows desktop utility that automatically
+                            organizes thousands of photos and videos into
+                            date-based folders using original metadata without quality loss.
+                        </p>
+
+                        <ul class="product-features">
+                            <li>EXIF &amp; video metadata date detection</li>
+                            <li>100% original file quality (zero compression)</li>
+                            <li>Supports JPG, HEIC, MP4 &amp; MOV</li>
+                            <li>Flexible date folder naming formats</li>
+                        </ul>
+
+                        <a href="momentmu.html" class="button button-gold">
+                            View Product Details
+                        </a>
+                    </div>
+
+                    <div class="product-visual">
+                        <strong>PHOTO</strong>
+                        <span>&amp; VIDEO</span>
+                        <strong>ORGANIZER</strong>
+                        <span>BY CAPTURE DATE</span>
                     </div>
                 </article>
             </div>
@@ -651,22 +710,18 @@
                         BGSoft Studio continuously develops reliable software solutions that are relevant, accessible, and valuable to users.
                     </p>
 
-                   
-                    <h2 class="section-title"></h2>
-                        Our Vision
-                    </h2>
-                     <p>
-                        To create meaningful software solutions that are practical, user-friendly, and reliable, helping people work smarter and more efficiently.
-                     </p>
-                    <h2 class="section-title"></h2>
-                    Our Mission
-                    </h2>
+                    <h3>Our Vision</h3>
                     <p>
-                        - To develop practical and functional applications that solve real user needs.
-                        - To prioritize simplicity, usability, and a comfortable user experience.
-                        - To deliver efficient digital solutions that improve productivity.
-                        - To continuously enhance the quality, performance, and reliability of our products.
+                        To create meaningful software solutions that are practical, user-friendly, and reliable, helping people work smarter and more efficiently.
                     </p>
+
+                    <h3>Our Mission</h3>
+                    <ul class="mission-list">
+                        <li>To develop practical and functional applications that solve real user needs.</li>
+                        <li>To prioritize simplicity, usability, and a comfortable user experience.</li>
+                        <li>To deliver efficient digital solutions that improve productivity.</li>
+                        <li>To continuously enhance the quality, performance, and reliability of our products.</li>
+                    </ul>
                 </div>
             </div>
         </section>
