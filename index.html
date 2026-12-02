@@ -342,18 +342,34 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 25px;
+            padding: 28px;
         }
 
-        .product-visual strong {
-            font-size: 42px;
+        .product-visual img.app-logo {
+            width: 128px;
+            height: 128px;
+            object-fit: contain;
+            border-radius: 24px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+            transition: transform 0.25s ease;
+        }
+
+        .product-card:hover .product-visual img.app-logo {
+            transform: scale(1.04);
+        }
+
+        .product-visual .app-title {
+            font-size: 18px;
+            font-weight: 700;
             color: var(--gold);
-            letter-spacing: -1.5px;
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
         }
 
         .product-visual span {
             color: #c4cfde;
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 2px;
         }
 
@@ -519,7 +535,7 @@
         <section class="hero" id="home">
             <div class="container">
                 <div class="hero-content">
-                    <div class="eyebrow">Software & Digital Solutions</div>
+                    <div class="eyebrow">Software &amp; Digital Solutions</div>
 
                     <h1>
                         Smart Software.<br>
@@ -647,9 +663,8 @@
                     </div>
 
                     <div class="product-visual">
-                        <strong>HEIC</strong>
-                        <span>TO</span>
-                        <strong>JPG</strong>
+                        <img src="./assets/heic2jpg-logo.png" alt="Logo HEIC2JPG Pro" class="app-logo">
+                        <div class="app-title">HEIC2JPG Pro</div>
                         <span>IMAGE CONVERTER</span>
                     </div>
                 </article>
@@ -682,10 +697,9 @@
                     </div>
 
                     <div class="product-visual">
-                        <strong>PHOTO</strong>
-                        <span>&amp; VIDEO</span>
-                        <strong>ORGANIZER</strong>
-                        <span>BY CAPTURE DATE</span>
+                        <img src="./assets/logomu.png" alt="Logo MomentMu" class="app-logo">
+                        <div class="app-title">MomentMu</div>
+                        <span>PHOTO &amp; VIDEO ORGANIZER</span>
                     </div>
                 </article>
             </div>
