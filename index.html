@@ -8,19 +8,25 @@
 
     <meta name="description" content="BGSoft Studio mengembangkan aplikasi desktop Windows dan solusi digital yang praktis, sederhana, dan mudah digunakan.">
 
-    <meta name="theme-color" content="#101d35">
+    <meta name="theme-color" content="#0b1324">
 
     <style>
         :root {
+            --bg-deep: #0b1324;
             --navy: #101d35;
             --navy-light: #192b49;
             --gold: #d8b56d;
             --gold-light: #f0d9a5;
             --white: #ffffff;
-            --background: #f5f7fb;
-            --text: #26344a;
-            --muted: #778397;
-            --border: #e6eaf0;
+            --text-main: #f1f5f9;
+            --text-muted: #a6b4ca;
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 255, 255, 0.045);
+            --glass-bg-hover: rgba(255, 255, 255, 0.075);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-border-highlight: rgba(216, 181, 109, 0.35);
+            --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
         }
 
         * {
@@ -29,15 +35,72 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
+        /* Lenis Smooth Scroll Recommended Base */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
         }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            color: var(--text);
-            background: var(--white);
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-deep);
             line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* AMBIENT GLOWING ORBS BACKGROUND */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #162644 0%, #0b1324 70%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.45;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            background: rgba(216, 181, 109, 0.25);
+            top: -120px;
+            right: -80px;
+        }
+
+        .orb-2 {
+            width: 600px;
+            height: 600px;
+            background: rgba(37, 99, 235, 0.22);
+            top: 38%;
+            left: -180px;
+        }
+
+        .orb-3 {
+            width: 480px;
+            height: 480px;
+            background: rgba(216, 181, 109, 0.18);
+            bottom: 5%;
+            right: -100px;
         }
 
         a {
@@ -50,22 +113,95 @@
             margin: auto;
         }
 
-        /* NAVIGATION */
+        /* REUSABLE GLASS PANEL CLASS + SPOTLIGHT SHINE */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-left: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+            will-change: transform, opacity;
+        }
 
+        .glass-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+                rgba(216, 181, 109, 0.11),
+                transparent 45%
+            );
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .glass-panel:hover::after {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           BUBBLE GLASS NAVIGATION (FLOATING PILL + SLIDING BUBBLE)
+           ========================================================= */
         header {
-            background: var(--navy);
-            color: var(--white);
             position: sticky;
-            top: 0;
+            top: 16px;
             z-index: 100;
-            border-bottom: 1px solid rgba(255,255,255,.08);
+            margin: 0 auto;
+            width: min(1040px, 92%);
+            border-radius: 999px;
+            background: rgba(16, 29, 53, 0.58);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+            transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+            overflow: hidden;
+        }
+
+        header.scrolled {
+            background: rgba(11, 19, 36, 0.82);
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Kilau ambient lembut yang mengikuti kursor di seluruh permukaan kapsul navbar */
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                240px circle at var(--nav-mouse-x, -300px) var(--nav-mouse-y, 50%),
+                rgba(216, 181, 109, 0.16),
+                transparent 70%
+            );
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        header:hover::before {
+            opacity: 1;
         }
 
         nav {
-            min-height: 76px;
+            min-height: 66px;
+            padding: 0 14px 0 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            position: relative;
+            z-index: 2;
         }
 
         .brand {
@@ -75,94 +211,171 @@
         }
 
         .brand-icon {
-            width: 42px;
-            height: 42px;
-            border: 2px solid var(--gold);
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            background: radial-gradient(circle at 30% 30%, rgba(240, 217, 165, 0.28), rgba(216, 181, 109, 0.08));
+            border: 1px solid rgba(216, 181, 109, 0.55);
+            border-radius: 50%;
             display: grid;
             place-items: center;
             color: var(--gold);
             font-weight: 800;
-            font-size: 16px;
+            font-size: 14px;
+            box-shadow:
+                inset 0 2px 6px rgba(255, 255, 255, 0.25),
+                0 4px 12px rgba(216, 181, 109, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover .brand-icon {
+            transform: scale(1.08) rotate(-4deg);
         }
 
         .brand-name {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: .4px;
+            color: var(--white);
         }
 
         .brand-name span {
             color: var(--gold);
         }
 
+        /* Wadah Menu dengan Gelembung Meluncur */
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 6px;
             list-style: none;
             font-size: 14px;
             color: #dce3ee;
+            position: relative;
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .nav-links a:hover {
-            color: var(--gold);
+        /* GELEMBUNG KACA CAIR (LIQUID BUBBLE) */
+        .nav-bubble {
+            position: absolute;
+            top: 5px;
+            left: 0;
+            height: calc(100% - 10px);
+            width: 80px;
+            border-radius: 999px;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+            /* Efek gelembung kaca tiga dimensi dengan pantulan tepi atas */
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(216, 181, 109, 0.22) 55%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 6px 20px rgba(216, 181, 109, 0.22),
+                inset 0 2px 6px rgba(255, 255, 255, 0.35),
+                inset 0 -3px 8px rgba(216, 181, 109, 0.22);
+            will-change: transform, width, opacity;
         }
 
-        .nav-button {
-            border: 1px solid var(--gold);
-            padding: 9px 18px;
-            border-radius: 6px;
-            color: var(--gold);
+        .nav-links li {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 500;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active-link {
+            color: var(--white);
         }
 
         .menu-toggle {
             display: none;
-            background: none;
-            border: 0;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
             color: white;
-            font-size: 27px;
+            font-size: 20px;
             cursor: pointer;
+            place-items: center;
         }
 
         /* HERO */
-
         .hero {
-            background:
-                radial-gradient(circle at 80% 20%, #263d61 0, transparent 35%),
-                linear-gradient(120deg, #101d35, #172b49);
-            color: var(--white);
-            padding: 110px 0 120px;
-            overflow: hidden;
+            padding: 100px 0 95px;
+            position: relative;
+        }
+
+        .hero-box {
+            border-radius: 24px;
+            padding: 64px 56px;
+        }
+
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(216, 181, 109, 0.16) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         .hero-content {
-            max-width: 760px;
+            max-width: 740px;
+            position: relative;
+            z-index: 1;
         }
 
         .eyebrow {
+            display: inline-block;
+            background: rgba(216, 181, 109, 0.12);
+            border: 1px solid rgba(216, 181, 109, 0.35);
+            padding: 6px 14px;
+            border-radius: 30px;
             color: var(--gold);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .hero h1 {
-            font-size: clamp(38px, 6vw, 66px);
+            font-size: clamp(36px, 5.5vw, 62px);
             line-height: 1.15;
-            margin-bottom: 24px;
-            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+            letter-spacing: -1.2px;
+            color: var(--white);
         }
 
         .hero h1 span {
-            color: var(--gold);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            max-width: 620px;
-            color: #c5cfde;
+            max-width: 600px;
+            color: var(--text-muted);
             font-size: 17px;
             margin-bottom: 34px;
         }
@@ -175,43 +388,41 @@
 
         .button {
             display: inline-block;
-            padding: 13px 23px;
-            border-radius: 6px;
+            padding: 13px 25px;
+            border-radius: 10px;
             font-weight: 650;
             font-size: 14px;
-            transition: .2s;
+            cursor: pointer;
+            will-change: transform;
         }
 
         .button-gold {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        .button-gold:hover {
-            background: var(--gold-light);
-            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: var(--bg-deep);
+            box-shadow: 0 6px 20px rgba(216, 181, 109, 0.28);
         }
 
         .button-outline {
-            border: 1px solid #71819a;
-            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
         }
 
         .button-outline:hover {
             border-color: var(--gold);
             color: var(--gold);
+            background: rgba(216, 181, 109, 0.08);
         }
 
         /* INTRO */
-
         .intro {
-            padding: 85px 0;
+            padding: 65px 0;
             text-align: center;
-            background: var(--white);
         }
 
         .section-label {
-            color: #a27c35;
+            color: var(--gold);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2.5px;
@@ -220,106 +431,114 @@
         }
 
         .section-title {
-            font-size: clamp(28px, 4vw, 39px);
-            color: var(--navy);
+            font-size: clamp(28px, 4vw, 38px);
+            color: var(--white);
             line-height: 1.25;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .section-description {
             max-width: 680px;
             margin: auto;
-            color: var(--muted);
+            color: var(--text-muted);
         }
 
         /* VALUES */
-
         .values {
-            padding: 75px 0;
-            background: var(--background);
+            padding: 65px 0;
         }
 
         .value-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 24px;
             margin-top: 40px;
         }
 
         .value-card {
-            background: white;
-            padding: 30px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            padding: 32px;
+            border-radius: 18px;
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .value-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-highlight);
         }
 
         .value-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 9px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
             display: grid;
             place-items: center;
-            background: #f7f0e2;
-            color: #98712c;
+            background: rgba(216, 181, 109, 0.12);
+            border: 1px solid rgba(216, 181, 109, 0.35);
+            color: var(--gold);
             font-size: 22px;
             margin-bottom: 20px;
         }
 
         .value-card h3 {
-            color: var(--navy);
+            color: var(--white);
             margin-bottom: 10px;
-            font-size: 18px;
+            font-size: 19px;
         }
 
         .value-card p {
-            color: var(--muted);
+            color: var(--text-muted);
             font-size: 14px;
         }
 
         /* PRODUCT */
-
         .products {
-            padding: 90px 0;
-            background: white;
+            padding: 80px 0;
         }
 
         .product-card {
             margin-top: 38px;
-            background: var(--navy);
-            color: white;
-            border-radius: 14px;
-            padding: 48px;
+            border-radius: 22px;
+            padding: 46px;
             display: grid;
             grid-template-columns: 1.2fr .8fr;
             align-items: center;
-            gap: 35px;
+            gap: 36px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--glass-border-highlight);
+            background: var(--glass-bg-hover);
         }
 
         .product-tag {
             display: inline-block;
+            background: rgba(216, 181, 109, 0.12);
             color: var(--gold);
-            border: 1px solid rgba(216,181,109,.5);
-            padding: 5px 12px;
+            border: 1px solid rgba(216, 181, 109, 0.4);
+            padding: 5px 14px;
             border-radius: 30px;
             font-size: 11px;
-            letter-spacing: 1px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
             margin-bottom: 18px;
         }
 
         .product-card h3 {
             font-size: 32px;
-            margin-bottom: 15px;
+            color: var(--white);
+            margin-bottom: 14px;
         }
 
         .product-card p {
-            color: #c4cfde;
+            color: var(--text-muted);
             margin-bottom: 22px;
         }
 
         .product-features {
             list-style: none;
             display: grid;
-            gap: 9px;
+            gap: 10px;
             color: #e2e8f0;
             font-size: 14px;
             margin-bottom: 28px;
@@ -333,16 +552,19 @@
         }
 
         .product-visual {
-            min-height: 250px;
-            border: 1px solid rgba(216,181,109,.35);
-            border-radius: 12px;
-            background: linear-gradient(145deg, #233a5c, #14243e);
+            min-height: 260px;
+            border-radius: 18px;
+            background: rgba(11, 19, 36, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(216, 181, 109, 0.28);
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.03);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             padding: 28px;
+            will-change: transform;
         }
 
         .product-visual img.app-logo {
@@ -351,12 +573,8 @@
             object-fit: contain;
             border-radius: 24px;
             margin-bottom: 16px;
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
-            transition: transform 0.25s ease;
-        }
-
-        .product-card:hover .product-visual img.app-logo {
-            transform: scale(1.04);
+            filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
+            will-change: transform;
         }
 
         .product-visual .app-title {
@@ -368,79 +586,89 @@
         }
 
         .product-visual span {
-            color: #c4cfde;
+            color: var(--text-muted);
             font-size: 12px;
             letter-spacing: 2px;
         }
 
         /* ABOUT */
-
         .about {
-            padding: 85px 0;
-            background: var(--background);
+            padding: 75px 0;
         }
 
-        .about-content {
-            max-width: 760px;
+        .about-box {
+            border-radius: 24px;
+            padding: 56px 40px;
+            max-width: 880px;
             margin: auto;
             text-align: center;
         }
 
-        .about-content p {
-            color: var(--muted);
-            margin-top: 18px;
+        .about-box p {
+            color: var(--text-muted);
+            margin-top: 16px;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .about-content h3 {
-            color: var(--navy);
-            font-size: 24px;
-            margin-top: 32px;
+        .about-box h3 {
+            color: var(--gold-light);
+            font-size: 22px;
+            margin-top: 34px;
             margin-bottom: 10px;
         }
 
         .mission-list {
             list-style: none;
             text-align: left;
-            max-width: 580px;
-            margin: 16px auto 0;
-            color: var(--muted);
+            max-width: 600px;
+            margin: 18px auto 0;
+            color: var(--text-muted);
             display: grid;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .mission-list li {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 12px 18px;
+            border-radius: 10px;
         }
 
         .mission-list li::before {
-            content: "•";
-            color: #a27c35;
-            font-weight: bold;
-            margin-right: 10px;
+            content: "✦";
+            color: var(--gold);
+            margin-right: 12px;
+            font-size: 12px;
         }
 
         /* CONTACT */
-
         .contact {
-            padding: 85px 0;
-            background: var(--navy);
-            color: white;
+            padding: 75px 0 95px;
             text-align: center;
         }
 
-        .contact .section-title {
-            color: white;
+        .contact-box {
+            border-radius: 24px;
+            padding: 60px 36px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(216,181,109,0.06));
         }
 
         .contact p {
-            color: #c4cfde;
+            color: var(--text-muted);
             max-width: 600px;
-            margin: 0 auto 28px;
+            margin: 0 auto 30px;
         }
 
         /* FOOTER */
-
         footer {
-            background: #0b1528;
-            color: #aeb9c9;
-            padding: 25px 0;
-            font-size: 12px;
+            background: rgba(8, 14, 27, 0.75);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            padding: 26px 0;
+            font-size: 13px;
         }
 
         .footer-content {
@@ -456,10 +684,24 @@
         }
 
         /* RESPONSIVE */
-
         @media (max-width: 760px) {
+            header {
+                top: 10px;
+                width: 94%;
+                border-radius: 28px;
+                overflow: visible;
+            }
+
+            nav {
+                padding: 0 14px 0 18px;
+            }
+
             .menu-toggle {
-                display: block;
+                display: grid;
+            }
+
+            .nav-bubble {
+                display: none;
             }
 
             .nav-links {
@@ -468,19 +710,32 @@
                 top: 76px;
                 left: 0;
                 width: 100%;
-                padding: 22px 5%;
-                background: var(--navy);
+                padding: 16px;
+                border-radius: 22px;
+                background: rgba(16, 29, 53, 0.94);
+                backdrop-filter: blur(22px);
+                border: 1px solid rgba(255, 255, 255, 0.16);
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 20px;
+                align-items: stretch;
+                gap: 8px;
             }
 
             .nav-links.active {
                 display: flex;
             }
 
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 11px 16px;
+            }
+
             .hero {
-                padding: 80px 0 90px;
+                padding: 60px 0 65px;
+            }
+
+            .hero-box {
+                padding: 38px 24px;
             }
 
             .value-grid {
@@ -489,11 +744,15 @@
 
             .product-card {
                 grid-template-columns: 1fr;
-                padding: 30px 23px;
+                padding: 30px 22px;
             }
 
             .product-card h3 {
                 font-size: 27px;
+            }
+
+            .about-box, .contact-box {
+                padding: 38px 22px;
             }
 
             .footer-content {
@@ -506,56 +765,64 @@
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#home" class="brand">
-                    <div class="brand-icon">BG</div>
-                    <div class="brand-name">BGSoft <span>Studio</span></div>
-                </a>
+    <!-- LATAR BELAKANG CAHAYA GRADASI PARALAKS -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
-                <button class="menu-toggle" id="menuToggle"
-                        aria-label="Buka menu" aria-expanded="false">
-                    ☰
-                </button>
+    <!-- BUBBLE GLASS NAVIGATION -->
+    <header id="mainHeader">
+        <nav>
+            <a href="#home" class="brand">
+                <div class="brand-icon">BG</div>
+                <div class="brand-name">BGSoft <span>Studio</span></div>
+            </a>
 
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#products">Products</a></li>
-                    <li><a href="#contact" class="nav-button">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Buka menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact" class="nav-button">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
     <!-- HERO -->
     <main>
         <section class="hero" id="home">
             <div class="container">
-                <div class="hero-content">
-                    <div class="eyebrow">Software &amp; Digital Solutions</div>
+                <div class="hero-box glass-panel">
+                    <div class="hero-content">
+                        <div class="eyebrow hero-anim">Software &amp; Digital Solutions</div>
 
-                    <h1>
-                        Smart Software.<br>
-                        <span>Simple Solutions.</span>
-                    </h1>
+                        <h1 class="hero-anim">
+                            Smart Software.<br>
+                            <span>Simple Solutions.</span>
+                        </h1>
 
-                    <p>
-                        We create practical desktop applications and
-                        digital solutions designed to make everyday
-                        work simpler, more efficient, and accessible.
-                    </p>
+                        <p class="hero-anim">
+                            We create practical desktop applications and
+                            digital solutions designed to make everyday
+                            work simpler, more efficient, and accessible.
+                        </p>
 
-                    <div class="hero-actions">
-                        <a href="#products" class="button button-gold">
-                            Explore Products
-                        </a>
+                        <div class="hero-actions hero-anim">
+                            <a href="#products" class="button button-gold motion-btn">
+                                Explore Products
+                            </a>
 
-                        <a href="#about" class="button button-outline">
-                            About BGSoft Studio
-                        </a>
+                            <a href="#about" class="button button-outline motion-btn">
+                                About BGSoft Studio
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -563,14 +830,14 @@
 
         <!-- INTRO -->
         <section class="intro">
-            <div class="container">
-                <div class="section-label">Welcome to BGSoft Studio</div>
+            <div class="container reveal-group">
+                <div class="section-label reveal-item">Welcome to BGSoft Studio</div>
 
-                <h2 class="section-title">
+                <h2 class="section-title reveal-item">
                     Technology Made Practical
                 </h2>
 
-                <p class="section-description">
+                <p class="section-description reveal-item">
                     Our focus is creating useful software with
                     straightforward features, clean interfaces,
                     and a comfortable user experience.
@@ -580,15 +847,15 @@
 
         <!-- VALUES -->
         <section class="values">
-            <div class="container">
-                <div class="section-label">Our Approach</div>
+            <div class="container reveal-group">
+                <div class="section-label reveal-item">Our Approach</div>
 
-                <h2 class="section-title">
+                <h2 class="section-title reveal-item">
                     Simple Ideas. Useful Software.
                 </h2>
 
                 <div class="value-grid">
-                    <article class="value-card">
+                    <article class="value-card glass-panel reveal-item motion-card">
                         <div class="value-icon">◇</div>
                         <h3>Practical</h3>
                         <p>
@@ -597,7 +864,7 @@
                         </p>
                     </article>
 
-                    <article class="value-card">
+                    <article class="value-card glass-panel reveal-item motion-card">
                         <div class="value-icon">▣</div>
                         <h3>Simple</h3>
                         <p>
@@ -606,7 +873,7 @@
                         </p>
                     </article>
 
-                    <article class="value-card">
+                    <article class="value-card glass-panel reveal-item motion-card">
                         <div class="value-icon">✦</div>
                         <h3>Reliable</h3>
                         <p>
@@ -620,14 +887,14 @@
 
         <!-- PRODUCTS -->
         <section class="products" id="products">
-            <div class="container">
-                <div class="section-label">Our Products</div>
+            <div class="container reveal-group">
+                <div class="section-label reveal-item">Our Products</div>
 
-                <h2 class="section-title">
+                <h2 class="section-title reveal-item">
                     Software from BGSoft Studio
                 </h2>
 
-                <p class="section-description">
+                <p class="section-description reveal-item">
                     Explore software solutions developed by BGSoft Studio. 
                     We create desktop applications designed to help users complete their tasks more easily, efficiently, and effectively.
                     Each product is developed with a strong focus on usability, functionality, stability, and user experience. 
@@ -636,7 +903,7 @@
                 </p>
 
                 <!-- PRODUCT 1: HEIC2JPG Pro -->
-                <article class="product-card">
+                <article class="product-card glass-panel reveal-item">
                     <div>
                         <div class="product-tag">
                             PRODUCT · WINDOWS
@@ -657,12 +924,12 @@
                             <li>Metadata handling</li>
                         </ul>
 
-                        <a href="heic2jpg-pro.html" class="button button-gold">
+                        <a href="heic2jpg-pro.html" class="button button-gold motion-btn">
                             View Product Details
                         </a>
                     </div>
 
-                    <div class="product-visual">
+                    <div class="product-visual motion-tilt">
                         <img src="./assets/heic2jpg-logo.png" alt="Logo HEIC2JPG Pro" class="app-logo">
                         <div class="app-title">HEIC2JPG Pro</div>
                         <span>IMAGE CONVERTER</span>
@@ -670,10 +937,10 @@
                 </article>
 
                 <!-- PRODUCT 2: MomentMu -->
-                <article class="product-card">
+                <article class="product-card glass-panel reveal-item">
                     <div>
                         <div class="product-tag">
-                            NEW RELEASE · WINDOWS
+                            PRODUCT · WINDOWS
                         </div>
 
                         <h3>MomentMu</h3>
@@ -691,12 +958,12 @@
                             <li>Flexible date folder naming formats</li>
                         </ul>
 
-                        <a href="momentmu.html" class="button button-gold">
+                        <a href="momentmu.html" class="button button-gold motion-btn">
                             View Product Details
                         </a>
                     </div>
 
-                    <div class="product-visual">
+                    <div class="product-visual motion-tilt">
                         <img src="./assets/logomu.png" alt="Logo MomentMu" class="app-logo">
                         <div class="app-title">MomentMu</div>
                         <span>PHOTO &amp; VIDEO ORGANIZER</span>
@@ -708,14 +975,14 @@
         <!-- ABOUT -->
         <section class="about" id="about">
             <div class="container">
-                <div class="about-content">
-                    <div class="section-label">About Us</div>
+                <div class="about-box glass-panel reveal-group">
+                    <div class="section-label reveal-item">About Us</div>
 
-                    <h2 class="section-title">
+                    <h2 class="section-title reveal-item">
                         About BGSoft Studio
                     </h2>
 
-                    <p>
+                    <p class="reveal-item">
                         Smart Software. Simple Solutions.
                         BGSoft Studio is a software development studio focused on creating practical desktop applications and digital solutions that address real-world needs. 
                         We believe that great software does not have to be complicated. 
@@ -724,17 +991,17 @@
                         BGSoft Studio continuously develops reliable software solutions that are relevant, accessible, and valuable to users.
                     </p>
 
-                    <h3>Our Vision</h3>
-                    <p>
+                    <h3 class="reveal-item">Our Vision</h3>
+                    <p class="reveal-item">
                         To create meaningful software solutions that are practical, user-friendly, and reliable, helping people work smarter and more efficiently.
                     </p>
 
-                    <h3>Our Mission</h3>
+                    <h3 class="reveal-item">Our Mission</h3>
                     <ul class="mission-list">
-                        <li>To develop practical and functional applications that solve real user needs.</li>
-                        <li>To prioritize simplicity, usability, and a comfortable user experience.</li>
-                        <li>To deliver efficient digital solutions that improve productivity.</li>
-                        <li>To continuously enhance the quality, performance, and reliability of our products.</li>
+                        <li class="reveal-item">To develop practical and functional applications that solve real user needs.</li>
+                        <li class="reveal-item">To prioritize simplicity, usability, and a comfortable user experience.</li>
+                        <li class="reveal-item">To deliver efficient digital solutions that improve productivity.</li>
+                        <li class="reveal-item">To continuously enhance the quality, performance, and reliability of our products.</li>
                     </ul>
                 </div>
             </div>
@@ -743,26 +1010,30 @@
         <!-- CONTACT -->
         <section class="contact" id="contact">
             <div class="container">
-                <div class="section-label">Get in Touch</div>
+                <div class="contact-box glass-panel reveal-group">
+                    <div class="section-label reveal-item">Get in Touch</div>
 
-                <h2 class="section-title">
-                    Let's Build Something Together
-                </h2>
+                    <h2 class="section-title reveal-item">
+                        Let's Build Something Together
+                    </h2>
 
-                <p>
-                    At BGSoft Studio, we believe great solutions start with good communication. 
-                    Whether you have questions about our products, 
-                    need technical support, want to share feedback, 
-                    or explore a potential collaboration, we would love to hear from you.
-                </p>
+                    <p class="reveal-item">
+                        At BGSoft Studio, we believe great solutions start with good communication. 
+                        Whether you have questions about our products, 
+                        need technical support, want to share feedback, 
+                        or explore a potential collaboration, we would love to hear from you.
+                    </p>
 
-                <a
-                    href="https://github.com/BGSoftStudio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="button button-gold">
-                    Visit Our GitHub
-                </a>
+                    <div class="reveal-item">
+                        <a
+                            href="https://github.com/BGSoftStudio"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="button button-gold motion-btn">
+                            Visit Our GitHub
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -782,6 +1053,220 @@
         </div>
     </footer>
 
+    <!-- CDN LIBRARIES: LENIS, GSAP + SCROLLTRIGGER, MOTION -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script type="module">
+        import { animate, hover, press, spring } from "https://cdn.jsdelivr.net/npm/motion@12.4.7/+esm";
+
+        // =========================================================
+        // 1. INTERACTIVE LIQUID BUBBLE NAVBAR (MOTION SPRING)
+        // =========================================================
+        const mainHeader = document.getElementById("mainHeader");
+        const navLinksContainer = document.getElementById("navLinks");
+        const navBubble = document.getElementById("navBubble");
+        const navItems = navLinksContainer.querySelectorAll("li a");
+
+        // Pantulan cahaya lembut mengikuti kursor di seluruh kapsul navbar
+        mainHeader.addEventListener("mousemove", (e) => {
+            const rect = mainHeader.getBoundingClientRect();
+            mainHeader.style.setProperty("--nav-mouse-x", `${e.clientX - rect.left}px`);
+            mainHeader.style.setProperty("--nav-mouse-y", `${e.clientY - rect.top}px`);
+        });
+
+        // Fungsi menggerakkan gelembung ke item menu yang disorot kursor
+        function moveBubbleTo(targetEl) {
+            if (window.innerWidth <= 760) return;
+
+            const parentRect = navLinksContainer.getBoundingClientRect();
+            const itemRect = targetEl.getBoundingClientRect();
+            const targetX = itemRect.left - parentRect.left;
+            const targetWidth = itemRect.width;
+
+            animate(
+                navBubble,
+                {
+                    x: targetX,
+                    width: targetWidth,
+                    opacity: 1,
+                    scaleY: [0.92, 1.05, 1] // Efek kenyal seperti tetesan cairan
+                },
+                {
+                    type: spring,
+                    stiffness: 380,
+                    damping: 26,
+                    mass: 0.8
+                }
+            );
+        }
+
+        navItems.forEach((link) => {
+            link.addEventListener("mouseenter", () => {
+                moveBubbleTo(link);
+            });
+        });
+
+        // Sembunyikan gelembung perlahan saat kursor meninggalkan area menu
+        navLinksContainer.addEventListener("mouseleave", () => {
+            if (window.innerWidth <= 760) return;
+            animate(
+                navBubble,
+                { opacity: 0, scale: 0.9 },
+                { duration: 0.25 }
+            );
+        });
+
+        // =========================================================
+        // 2. LENIS SMOOTH SCROLL + SINKRONISASI KE GSAP TICKER
+        // =========================================================
+        const lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true
+        });
+
+        lenis.on("scroll", ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // Smooth Anchor Link via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener("click", (e) => {
+                const targetId = anchor.getAttribute("href");
+                if (targetId.length > 1) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        lenis.scrollTo(targetEl, { offset: -95 });
+                    }
+                }
+            });
+        });
+
+        // Navbar shadow intensification on scroll
+        window.addEventListener("scroll", () => {
+            mainHeader.classList.toggle("scrolled", window.scrollY > 30);
+        });
+
+        // =========================================================
+        // 3. GSAP + SCROLLTRIGGER ANIMATIONS
+        // =========================================================
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Entrance Timeline
+        const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        heroTl
+            .from(".hero-box", {
+                opacity: 0,
+                y: 35,
+                scale: 0.98,
+                duration: 0.85
+            })
+            .from(".hero-anim", {
+                opacity: 0,
+                y: 26,
+                duration: 0.7,
+                stagger: 0.12
+            }, "-=0.45");
+
+        // Ambient Orbs Parallax
+        gsap.to(".orb-1", {
+            y: 160,
+            x: -60,
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.5
+            }
+        });
+
+        gsap.to(".orb-2", {
+            y: -180,
+            x: 80,
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 2
+            }
+        });
+
+        gsap.to(".orb-3", {
+            y: -140,
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.2
+            }
+        });
+
+        // Section Reveal Staggered on Scroll
+        document.querySelectorAll(".reveal-group").forEach((group) => {
+            const items = group.querySelectorAll(".reveal-item");
+            gsap.from(items, {
+                opacity: 0,
+                y: 32,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: group,
+                    start: "top 82%",
+                    once: true
+                }
+            });
+        });
+
+        // =========================================================
+        // 4. MOTION (SPRING INTERACTIONS & TACTILE FEEL)
+        // =========================================================
+        hover(".motion-btn", (element) => {
+            animate(element, { scale: 1.04, y: -2 }, { type: spring, stiffness: 400, damping: 22 });
+            return () => animate(element, { scale: 1, y: 0 }, { type: spring, stiffness: 400, damping: 25 });
+        });
+
+        press(".motion-btn", (element) => {
+            animate(element, { scale: 0.96 }, { type: spring, stiffness: 500, damping: 25 });
+            return () => animate(element, { scale: 1.04 }, { type: spring, stiffness: 500, damping: 25 });
+        });
+
+        hover(".motion-card", (element) => {
+            animate(element, { y: -7, scale: 1.015 }, { type: spring, stiffness: 320, damping: 22 });
+            return () => animate(element, { y: 0, scale: 1 }, { type: spring, stiffness: 320, damping: 25 });
+        });
+
+        hover(".motion-tilt", (element) => {
+            const logo = element.querySelector(".app-logo");
+            if (logo) {
+                animate(logo, { scale: 1.08, rotate: -2, y: -4 }, { type: spring, stiffness: 350, damping: 18 });
+            }
+            return () => {
+                if (logo) {
+                    animate(logo, { scale: 1, rotate: 0, y: 0 }, { type: spring, stiffness: 350, damping: 22 });
+                }
+            };
+        });
+
+        // =========================================================
+        // 5. INTERACTIVE GLASS SPOTLIGHT ON CARDS
+        // =========================================================
+        document.querySelectorAll(".glass-panel").forEach((panel) => {
+            panel.addEventListener("mousemove", (e) => {
+                const rect = panel.getBoundingClientRect();
+                panel.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                panel.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+            });
+        });
+    </script>
+
+    <!-- MOBILE MENU & YEAR SCRIPT -->
     <script>
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
