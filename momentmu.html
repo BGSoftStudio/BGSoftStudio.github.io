@@ -442,7 +442,7 @@
         }
 
         /* =========================================================
-           SCREENSHOT PREVIEW SECTION
+           SCREENSHOT & VIDEO DEMO PREVIEW SECTION
            ========================================================= */
         .screenshot-section {
             padding: 65px 0;
@@ -503,6 +503,59 @@
             color: var(--text-muted);
             font-size: 13px;
             margin-top: 16px;
+        }
+
+        /* VIDEO DEMO WRAPPER */
+        .video-demo-wrapper {
+            max-width: 1000px;
+            margin: 44px auto 0;
+        }
+
+        .video-demo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 0 6px;
+        }
+
+        .video-demo-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold-light);
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        .video-demo-badge {
+            background: rgba(216, 181, 109, 0.14);
+            border: 1px solid rgba(216, 181, 109, 0.4);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .video-gallery {
+            padding: 14px;
+            border-radius: 22px;
+        }
+
+        .demo-video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #070d19;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         /* =========================================================
@@ -846,7 +899,7 @@
             </div>
         </section>
 
-        <!-- SCREENSHOT PREVIEW -->
+        <!-- SCREENSHOT & VIDEO PREVIEW -->
         <section class="screenshot-section">
             <div class="container reveal-group">
                 <div class="section-heading reveal-item">
@@ -858,6 +911,7 @@
                     </p>
                 </div>
 
+                <!-- GAMBAR SCREENSHOT -->
                 <div class="screenshot-gallery glass-panel reveal-item">
                     <img
                         src="assets/momentmu-main.png"
@@ -869,6 +923,35 @@
                 <p class="screenshot-caption reveal-item">
                     MomentMu — Main Application Interface
                 </p>
+
+                <!-- VIDEO DEMO DI BAWAH GAMBAR -->
+                <div class="video-demo-wrapper reveal-item">
+                    <div class="video-demo-header">
+                        <div class="video-demo-title">
+                            <span>▶</span> Play on Demo
+                        </div>
+                        <span class="video-demo-badge">100% Offline Processing</span>
+                    </div>
+
+                    <div class="video-gallery glass-panel">
+                        <video
+                            class="demo-video"
+                            controls
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            poster="assets/momentmu-main.png"
+                        >
+                            <source src="assets/momentmu-demo.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                    </div>
+
+                    <p class="screenshot-caption">
+                        MomentMu — Video Demo: Organizing Photos &amp; Videos by Capture Date
+                    </p>
+                </div>
             </div>
         </section>
 
