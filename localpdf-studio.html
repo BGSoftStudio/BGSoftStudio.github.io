@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LocalPDF Studio v1.0 | 100% Offline PDF Privacy Toolkit — BGSoft Studio</title>
+
+    <meta name="description" content="Merge, split, compress, and AES-256 encrypt confidential PDFs 100% offline on Windows. Zero cloud uploads, one-time purchase by BGSoft Studio.">
+
+    <meta name="theme-color" content="#040714">
+
+    <!-- GOOGLE FONTS: PLAYFAIR DISPLAY & PLUS JAKARTA SANS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LATAR BELAKANG TEKSTUR GALAKSI & NEBULA KOSMIK -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="star-dust-layer"></div>
+        <div class="milky-way-band"></div>
+        <div class="milky-way-core"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <canvas id="galaxyCanvas"></canvas>
+    </div>
+
+    <!-- BENTO GLASS SIDEBAR NAVIGATION -->
+    <header id="mainHeader">
+        <nav>
+            <div class="sidebar-top">
+                <a href="index.html" class="brand">
+                    <div class="brand-icon">
+                        <img src="./assets/bg.png" alt="BGSoft Studio Logo" class="brand-logo-img">
+                    </div>
+                    <div class="brand-meta">
+                        <div class="brand-name">BGSoft <span>Studio</span></div>
+                        <div class="brand-sub">Desktop Software</div>
+                    </div>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Buka menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="17" x2="20" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-body" id="navDrawer">
+                <!-- Quick Jump Command Search -->
+                <div class="sidebar-search-wrap">
+                    <div class="sidebar-search">
+                        <span class="search-icon" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="quickJumpInput" placeholder="Search" aria-label="Quick jump" autocomplete="off">
+                    </div>
+                    <div class="quick-results" id="quickResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
+                </div>
+
+                <div class="nav-scroll" id="navLinks">
+                    <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+
+                    <div class="nav-group-label">MAIN</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="index.html#home" class="nav-link">
+                                <span class="nav-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    </svg>
+                                </span>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html#about" class="nav-link">
+                                <span class="nav-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+                                    </svg>
+                                </span>
+                                <span>About Studio</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">PRODUCTS</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="products.html" class="nav-link">
+                                <span class="nav-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="7" x="3" y="3" rx="1.5"/>
+                                        <rect width="7" height="7" x="14" y="3" rx="1.5"/>
+                                        <rect width="7" height="7" x="14" y="14" rx="1.5"/>
+                                        <rect width="7" height="7" x="3" y="14" rx="1.5"/>
+                                    </svg>
+                                </span>
+                                <span>All Products</span>
+                                <span class="nav-badge">3</span>
+                            </a>
+                        </li>
+                        <li class="nav-sub-wrap">
+                            <ul class="nav-sub-list">
+                                <li>
+                                    <a href="localpdf-studio.html" class="nav-link nav-sub-link active-pill">
+                                        <span class="nav-ico" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                                                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                                                <path d="M10 9H8"/>
+                                                <path d="M16 13H8"/>
+                                                <path d="M16 17H8"/>
+                                            </svg>
+                                        </span>
+                                        <span>LocalPDF Studio</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="momentmu.html" class="nav-link nav-sub-link">
+                                        <span class="nav-ico" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect width="18" height="18" x="3" y="3" rx="2.5"/>
+                                                <circle cx="9" cy="9" r="2"/>
+                                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                                            </svg>
+                                        </span>
+                                        <span>MomentMu</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="heic2jpg-pro.html" class="nav-link nav-sub-link">
+                                        <span class="nav-ico" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m17 2 4 4-4 4"/>
+                                                <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                                                <path d="m7 22-4-4 4-4"/>
+                                                <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                                            </svg>
+                                        </span>
+                                        <span>HEIC2JPG Pro</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">STUDIO</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="index.html#contact" class="nav-link">
+                                <span class="nav-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="16" x="2" y="4" rx="2.5"/>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                    </svg>
+                                </span>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/BGSoftStudio" target="_blank" rel="noopener noreferrer" class="nav-link">
+                                <span class="nav-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                                        <path d="M9 18c-4.51 2-5-2-7-2"/>
+                                    </svg>
+                                </span>
+                                <span>GitHub</span>
+                                <span class="nav-ext" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="studio-avatar">BG</div>
+                    <div class="studio-info">
+                        <strong>BGSoft Studio</strong>
+                        <span>Windows 64-bit Suite</span>
+                    </div>
+                    <span class="status-dot" title="Active Development"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 1. PRODUCT HERO (BENTO 2-COLUMN) -->
+        <section class="hero" id="overview">
+            <div class="container">
+                <div class="hero-box hero-bento-grid glass-panel">
+                    <div class="hero-glow-accent"></div>
+
+                    <div class="hero-content">
+                        <div class="eyebrow hero-anim">
+                            <span class="eyebrow-dot"></span>
+                            Version 1.0 • Windows 10 / 11 (64-bit)
+                        </div>
+
+                        <h1 class="hero-anim">
+                            LocalPDF Studio<br>
+                            <span>100% Offline PDF Toolkit.</span>
+                        </h1>
+
+                        <p class="hero-anim">
+                            Merge, split, compress, and AES-256 encrypt your confidential PDFs locally on Windows. Zero cloud uploads, zero subscriptions—pay once, own forever.
+                        </p>
+
+                        <div class="hero-actions hero-anim">
+                            <!-- GANTI URL DI BAWAH DENGAN LINK PRODUK GUMROAD ANDA -->
+                            <a href="https://bgsoftstudio.gumroad.com/l/LocalPDFStudio"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="button button-gold motion-btn">
+                                Get LocalPDF Studio — $7 ↗
+                            </a>
+                            <a href="#features" class="button button-outline motion-btn">
+                                Explore 4 Modules
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-bento-aside hero-anim">
+                        <div class="bento-metrics-row">
+                            <div class="bento-stat-pill">
+                                <strong>100%</strong>
+                                <span>Offline RAM</span>
+                            </div>
+                            <div class="bento-stat-pill">
+                                <strong>AES-256</strong>
+                                <span>Encryption</span>
+                            </div>
+                            <div class="bento-stat-pill">
+                                <strong>$7</strong>
+                                <span>One-Time</span>
+                            </div>
+                        </div>
+
+                        <div class="bento-app-launcher">
+                            <div class="launcher-header">
+                                <span>INCLUDED TOOLKIT</span>
+                                <span class="launcher-live">4-IN-1 SUITE</span>
+                            </div>
+
+                            <a href="#features" class="launcher-item">
+                                <img src="./assets/PDF LOGO.png" alt="LocalPDF Studio">
+                                <div class="launcher-meta">
+                                    <strong>LocalPDF-Studio-v1.0.exe</strong>
+                                    <span>Portable Standalone • No Installer Needed</span>
+                                </div>
+                                <span class="launcher-arrow">↓</span>
+                            </a>
+
+                            <div class="launcher-item" style="cursor: default;">
+                                <div class="launcher-meta">
+                                    <strong>Zero Telemetry &amp; No Overwrite</strong>
+                                    <span>Original source files are never modified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CORE MODULES (4-IN-1 PDF SUITE) -->
+        <section class="values" id="features">
+            <div class="container reveal-group">
+                <div class="section-header-split reveal-item">
+                    <div>
+                        <div class="section-label">4-in-1 Desktop Suite</div>
+                        <h2 class="section-title">Everything You Need for Sensitive PDFs</h2>
+                    </div>
+                </div>
+
+                <div class="value-grid">
+                    <article class="value-card glass-panel reveal-item motion-card">
+                        <div class="value-icon">01</div>
+                        <h3>Merge &amp; Reorder</h3>
+                        <p>
+                            Combine multiple PDF documents losslessly with intuitive drag-and-drop ordering and optional bookmark preservation.
+                        </p>
+                    </article>
+
+                    <article class="value-card glass-panel reveal-item motion-card">
+                        <div class="value-icon">02</div>
+                        <h3>Split &amp; Extract</h3>
+                        <p>
+                            Extract exact pages or custom ranges (e.g., <code>1-3, 5, 8-12</code>) into clean standalone PDF files in seconds.
+                        </p>
+                    </article>
+
+                    <article class="value-card glass-panel reveal-item motion-card">
+                        <div class="value-icon">03</div>
+                        <h3>Smart Compressor</h3>
+                        <p>
+                            Shrink heavy PDF file sizes for email or portal uploads using DPI-based image optimization while keeping vector text 100% sharp.
+                        </p>
+                    </article>
+
+                    <article class="value-card glass-panel reveal-item motion-card">
+                        <div class="value-icon">04</div>
+                        <h3>AES-256 Security</h3>
+                        <p>
+                            Lock confidential contracts, IDs, and financial reports with industry-standard AES-256 encryption or unlock your own protected PDFs.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SPECIFICATIONS, INTEGRITY (SHA-256) & INSTALLATION -->
+        <section class="about" id="specs">
+            <div class="container reveal-group">
+                <div class="about-box glass-panel reveal-item">
+                    <div class="section-label">Release Verification &amp; Specs</div>
+                    <h2 class="section-title">Technical Details &amp; SHA-256 Checksum</h2>
+
+                    <p>
+                        Stop uploading private documents to random online PDF converters. LocalPDF Studio processes every page strictly in your computer's local memory without internet access.
+                    </p>
+
+                    <h3>System Requirements &amp; Licensing</h3>
+                    <ul class="mission-list">
+                        <li><strong>Operating System:</strong> Windows 10 or Windows 11 (64-bit)</li>
+                        <li><strong>Distribution:</strong> Single portable <code>LocalPDF-Studio-v1.0.exe</code> (no installation or background services)</li>
+                        <li><strong>License Model:</strong> One-time purchase ($7 Personal License) — no monthly subscriptions</li>
+                        <li><strong>SmartScreen Note:</strong> If Windows SmartScreen appears on first launch, click <em>More info</em> → <em>Run anyway</em></li>
+                    </ul>
+
+                    <h3>File Integrity (SHA-256)</h3>
+            
+                    <p style="word-break: break-all; font-family: monospace; font-size: 0.88rem; opacity: 0.9;">
+                        <strong>SHA-256:</strong> &lt;C6127101A3D08A7AF6EA64DEF29280158C65C90424F69A764E0FEBFB388F440E&gt;
+                    </p>
+
+                    <div class="hero-actions" style="margin-top: 1.5rem;">
+                        <a href="https://bgsoftstudio.gumroad.com/l/localpdf-studio"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="button button-gold motion-btn">
+                            Buy on Gumroad 
+                        </a>
+                        <a href="products.html" class="button button-outline motion-btn">
+                            ← Back to All Products
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>BGSoft Studio</strong>
+                — Smart Software. Simple Solutions.
+            </div>
+            <div>
+                © <span id="year"></span> BGSoft Studio. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- CDN LIBRARIES: LENIS, GSAP + SCROLLTRIGGER -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -6,7 +6,7 @@
 
     <title>All Products | BGSoft Studio Windows Desktop Suite</title>
 
-    <meta name="description" content="Explore lightweight, offline-first Windows desktop utilities by BGSoft Studio including MomentMu and HEIC2JPG Pro.">
+    <meta name="description" content="Explore lightweight, offline-first Windows desktop utilities by BGSoft Studio including LocalPDF Studio, MomentMu, and HEIC2JPG Pro.">
 
     <meta name="theme-color" content="#040714">
 
@@ -37,7 +37,9 @@
         <nav>
             <div class="sidebar-top">
                 <a href="index.html" class="brand">
-                    <div class="brand-icon">BG</div>
+                    <div class="brand-icon">
+                        <img src="./assets/bg.png" alt="BGSoft Studio Logo" class="brand-logo-img">
+                    </div>
                     <div class="brand-meta">
                         <div class="brand-name">BGSoft <span>Studio</span></div>
                         <div class="brand-sub">Desktop Software</div>
@@ -55,8 +57,7 @@
                 <div class="sidebar-search-wrap">
                     <div class="sidebar-search">
                         <span class="search-icon">⌕</span>
-                        <input type="text" id="quickJumpInput" placeholder="Quick jump..." aria-label="Quick jump" autocomplete="off">
-                        <kbd>⌘K</kbd>
+                        <input type="text" id="quickJumpInput" placeholder="Search" aria-label="Quick jump" autocomplete="off">
                     </div>
                     <div class="quick-results" id="quickResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
                 </div>
@@ -86,12 +87,19 @@
                             <a href="products.html" class="nav-link active-pill">
                                 <span class="nav-ico">❖</span>
                                 <span>All Products</span>
-                                <span class="nav-badge">2</span>
+                                <span class="nav-badge">3</span>
                             </a>
                         </li>
                         <!-- Sub-menu produk di bawah All Products -->
                         <li class="nav-sub-wrap">
                             <ul class="nav-sub-list">
+                                <li>
+                                    <a href="localpdf-studio.html" class="nav-link nav-sub-link">
+                                        <span class="nav-ico">◧</span>
+                                        <span>LocalPDF Studio</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
                                 <li>
                                     <a href="momentmu.html" class="nav-link nav-sub-link">
                                         <span class="nav-ico">◫</span>
@@ -153,13 +161,13 @@
                         <h1 class="catalog-title">Our Windows Desktop Suite</h1>
                         <p class="catalog-italic-sub">Practical tools for everyday workflows</p>
                     </div>
-                
                 </div>
 
                 <!-- FILTER BAR & APP SEARCH -->
                 <div class="catalog-toolbar hero-anim">
                     <div class="filter-tabs" role="tablist" aria-label="Filter kategori produk">
-                        <button type="button" class="filter-tab active" data-filter="all">All Products (2)</button>
+                        <button type="button" class="filter-tab active" data-filter="all">All Products (3)</button>
+                        <button type="button" class="filter-tab" data-filter="document">Document Tools</button>
                         <button type="button" class="filter-tab" data-filter="organizer">Media Organizers</button>
                         <button type="button" class="filter-tab" data-filter="converter">File Converters</button>
                         <button type="button" class="filter-tab" data-filter="utility">Utilities</button>
@@ -174,7 +182,44 @@
                 <!-- BENTO PRODUCT THUMBNAIL GRID -->
                 <div class="catalog-grid" id="catalogGrid">
 
-                    <!-- CARD 1: MOMENTMU -->
+                    <!-- CARD 1: LOCALPDF STUDIO -->
+                    <a href="localpdf-studio.html"
+                       class="catalog-card glass-panel motion-card hero-anim"
+                       data-category="document utility"
+                       data-keywords="localpdf studio pdf merge split compress encrypt decrypt aes-256 password offline privacy">
+                        <div class="catalog-card-body">
+                            <div class="catalog-badges">
+                                <span class="cat-badge">⊞ WINDOWS 10/11</span>
+                                <span class="cat-badge">v1.0 • STABLE</span>
+                            </div>
+
+                            <h2>LocalPDF Studio</h2>
+                            <div class="catalog-card-sub">100% Offline PDF Privacy Toolkit</div>
+
+                            <p>
+                                Merge, split, compress, and AES-256 encrypt confidential PDF documents directly on your Windows PC—zero cloud uploads, zero subscriptions.
+                            </p>
+
+                            <div class="catalog-tags">
+                                <span>Merge &amp; Split</span>
+                                <span>Smart Compress</span>
+                                <span>AES-256 Lock</span>
+                            </div>
+
+                            <span class="button button-gold catalog-btn">
+                                View Details &amp; Get →
+                            </span>
+                        </div>
+
+                        <div class="catalog-thumb motion-tilt">
+                            <div class="thumb-icon-box">
+                                <img src="./assets/PDF LOGO.png" alt="LocalPDF Studio" class="app-logo">
+                            </div>
+                            <span class="thumb-caption">LocalPDF Studio</span>
+                        </div>
+                    </a>
+
+                    <!-- CARD 2: MOMENTMU -->
                     <a href="momentmu.html"
                        class="catalog-card glass-panel motion-card hero-anim"
                        data-category="organizer utility"
@@ -211,7 +256,7 @@
                         </div>
                     </a>
 
-                    <!-- CARD 2: HEIC2JPG PRO -->
+                    <!-- CARD 3: HEIC2JPG PRO -->
                     <a href="heic2jpg-pro.html"
                        class="catalog-card glass-panel motion-card hero-anim"
                        data-category="converter utility"
@@ -248,7 +293,7 @@
                         </div>
                     </a>
 
-                    <!-- CARD 3: UPCOMING RELEASE -->
+                    <!-- CARD 4: UPCOMING RELEASE -->
                     <div class="catalog-card catalog-card-upcoming glass-panel hero-anim"
                          data-category="upcoming"
                          data-keywords="upcoming release next tool development">
