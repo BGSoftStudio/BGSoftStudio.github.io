@@ -1,342 +1,300 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Products | BGSoft Studio</title>
-    <meta name="description" content="Explore practical desktop software and digital solutions developed by BGSoft Studio.">
+    <title>All Products | BGSoft Studio Windows Desktop Suite</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <meta name="description" content="Explore lightweight, offline-first Windows desktop utilities by BGSoft Studio including MomentMu and HEIC2JPG Pro.">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7f8fc;
-            color: #17243b;
-            line-height: 1.7;
-        }
+    <meta name="theme-color" content="#040714">
 
-        header {
-            background: #07152b;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+    <!-- GOOGLE FONTS: PLAYFAIR DISPLAY & PLUS JAKARTA SANS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        .logo {
-            color: white;
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: #d9b76e;
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #d9b76e;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #07152b, #142d50);
-            color: white;
-            text-align: center;
-            padding: 95px 20px;
-        }
-
-        .hero h1 {
-            font-size: 46px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 span {
-            color: #d9b76e;
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin: auto;
-            color: #d5ddec;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 75px 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-title h2 {
-            font-size: 32px;
-            color: #0b1c36;
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: #667085;
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #e6eaf0;
-            box-shadow: 0 8px 25px rgba(10, 30, 60, 0.06);
-            transition: 0.25s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 32px rgba(10, 30, 60, 0.12);
-        }
-
-        .product-image {
-            background: #e9edf4;
-            min-height: 190px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #64748b;
-            padding: 25px;
-            text-align: center;
-        }
-
-        .product-content {
-            padding: 25px;
-        }
-
-        .product-content h3 {
-            font-size: 22px;
-            color: #0b1c36;
-            margin-bottom: 10px;
-        }
-
-        .product-content p {
-            color: #667085;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .status {
-            display: inline-block;
-            background: #fff4d9;
-            color: #8b641b;
-            padding: 5px 12px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 18px;
-        }
-
-        .button {
-            display: inline-block;
-            background: #0b1c36;
-            color: white;
-            text-decoration: none;
-            padding: 11px 20px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .button:hover {
-            background: #c6a45e;
-            color: #07152b;
-        }
-
-        .coming {
-            border: 1px dashed #cbd3df;
-            background: #fbfcfe;
-        }
-
-        .cta {
-            background: #eaf0f8;
-            text-align: center;
-            padding: 55px 20px;
-        }
-
-        .cta h2 {
-            color: #0b1c36;
-            margin-bottom: 12px;
-        }
-
-        .cta p {
-            color: #667085;
-            margin-bottom: 22px;
-        }
-
-        footer {
-            background: #07152b;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 28px 15px;
-            font-size: 13px;
-        }
-
-        footer strong {
-            color: #d9b76e;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <div class="logo">BGSoft <span>Studio</span></div>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="products.html" class="active">Products</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-
-<section class="hero">
-    <h1>Our <span>Products</span></h1>
-    <p>
-        Explore practical software solutions designed
-        to make everyday digital tasks simpler,
-        easier, and more efficient.
-    </p>
-</section>
-
-<main class="container">
-
-    <div class="section-title">
-        <h2>Software Collection</h2>
-        <p>Discover applications developed by BGSoft Studio.</p>
+    <!-- LATAR BELAKANG TEKSTUR GALAKSI & NEBULA KOSMIK -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="star-dust-layer"></div>
+        <div class="milky-way-band"></div>
+        <div class="milky-way-core"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <canvas id="galaxyCanvas"></canvas>
     </div>
 
-    <div class="products">
-
-        <article class="product-card">
-            <div class="product-image">
-                <div>
-                    <strong>HEIC2JPG Pro</strong>
-                    <br>
-                    Windows Desktop Application
-                </div>
-            </div>
-
-            <div class="product-content">
-                <span class="status">Release Preparation</span>
-
-                <h3>HEIC2JPG Pro</h3>
-
-                <p>
-                    A practical Windows desktop application
-                    designed to convert HEIC images into
-                    JPG format through a simple interface.
-                </p>
-
-                <a href="heic2jpg-pro.html" class="button">
-                    View Product Details
+    <!-- BENTO GLASS SIDEBAR NAVIGATION -->
+    <header id="mainHeader">
+        <nav>
+            <div class="sidebar-top">
+                <a href="index.html" class="brand">
+                    <div class="brand-icon">BG</div>
+                    <div class="brand-meta">
+                        <div class="brand-name">BGSoft <span>Studio</span></div>
+                        <div class="brand-sub">Desktop Software</div>
+                    </div>
                 </a>
-            </div>
-        </article>
 
-        <article class="product-card coming">
-            <div class="product-image">
-                <div>
-                    <strong>More Software</strong>
-                    <br>
-                    Coming Soon
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Buka menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+            <div class="sidebar-body" id="navDrawer">
+                <!-- Quick Jump Command Search -->
+                <div class="sidebar-search-wrap">
+                    <div class="sidebar-search">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="quickJumpInput" placeholder="Quick jump..." aria-label="Quick jump" autocomplete="off">
+                        <kbd>⌘K</kbd>
+                    </div>
+                    <div class="quick-results" id="quickResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
+                </div>
+
+                <div class="nav-scroll" id="navLinks">
+                    <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+
+                    <div class="nav-group-label">MAIN</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="index.html#home" class="nav-link" data-section="home">
+                                <span class="nav-ico">⌂</span>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html#about" class="nav-link" data-section="about">
+                                <span class="nav-ico">◈</span>
+                                <span>About Studio</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">PRODUCTS</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="products.html" class="nav-link active-pill">
+                                <span class="nav-ico">❖</span>
+                                <span>All Products</span>
+                                <span class="nav-badge">2</span>
+                            </a>
+                        </li>
+                        <!-- Sub-menu produk di bawah All Products -->
+                        <li class="nav-sub-wrap">
+                            <ul class="nav-sub-list">
+                                <li>
+                                    <a href="momentmu.html" class="nav-link nav-sub-link">
+                                        <span class="nav-ico">◫</span>
+                                        <span>MomentMu</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="heic2jpg-pro.html" class="nav-link nav-sub-link">
+                                        <span class="nav-ico">◩</span>
+                                        <span>HEIC2JPG Pro</span>
+                                        <span class="nav-tag">v1.0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="nav-group-label">STUDIO</div>
+                    <ul class="nav-group">
+                        <li>
+                            <a href="index.html#contact" class="nav-link" data-section="contact">
+                                <span class="nav-ico">✉</span>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/BGSoftStudio" target="_blank" rel="noopener noreferrer" class="nav-link">
+                                <span class="nav-ico">↗</span>
+                                <span>GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="studio-avatar">BG</div>
+                    <div class="studio-info">
+                        <strong>BGSoft Studio</strong>
+                        <span>Windows 64-bit Suite</span>
+                    </div>
+                    <span class="status-dot" title="Active Development"></span>
                 </div>
             </div>
+        </nav>
+    </header>
 
-            <div class="product-content">
-                <span class="status">In Development</span>
+    <main>
+        <!-- CATALOG HEADER -->
+        <section class="catalog-hero">
+            <div class="container">
+                <div class="catalog-top-row hero-anim">
+                    <div>
+                        <div class="breadcrumb">
+                            <a href="index.html">Products</a>
+                            <span>/</span>
+                            <strong>All Desktop Utilities</strong>
+                        </div>
+                        <h1 class="catalog-title">Our Windows Desktop Suite</h1>
+                        <p class="catalog-italic-sub">Practical tools for everyday workflows</p>
+                    </div>
+                
+                </div>
 
-                <h3>More Solutions</h3>
+                <!-- FILTER BAR & APP SEARCH -->
+                <div class="catalog-toolbar hero-anim">
+                    <div class="filter-tabs" role="tablist" aria-label="Filter kategori produk">
+                        <button type="button" class="filter-tab active" data-filter="all">All Products (2)</button>
+                        <button type="button" class="filter-tab" data-filter="organizer">Media Organizers</button>
+                        <button type="button" class="filter-tab" data-filter="converter">File Converters</button>
+                        <button type="button" class="filter-tab" data-filter="utility">Utilities</button>
+                    </div>
 
-                <p>
-                    BGSoft Studio continues to explore
-                    and develop practical software
-                    solutions for different user needs.
-                </p>
+                    <div class="catalog-search">
+                        <span>⌕</span>
+                        <input type="text" id="catalogSearchInput" placeholder="Search applications..." aria-label="Search applications">
+                    </div>
+                </div>
+
+                <!-- BENTO PRODUCT THUMBNAIL GRID -->
+                <div class="catalog-grid" id="catalogGrid">
+
+                    <!-- CARD 1: MOMENTMU -->
+                    <a href="momentmu.html"
+                       class="catalog-card glass-panel motion-card hero-anim"
+                       data-category="organizer utility"
+                       data-keywords="momentmu exif photo video date organizer jpg heic mp4 mov">
+                        <div class="catalog-card-body">
+                            <div class="catalog-badges">
+                                <span class="cat-badge">⊞ WINDOWS 10/11</span>
+                                <span class="cat-badge">v1.0 • STABLE</span>
+                            </div>
+
+                            <h2>MomentMu</h2>
+                            <div class="catalog-card-sub">EXIF Photo &amp; Video Date Organizer</div>
+
+                            <p>
+                                Automatically organize thousands of photos and videos into date-based folders using original capture timestamps—100% offline, zero quality loss.
+                            </p>
+
+                            <div class="catalog-tags">
+                                <span>Reads EXIF</span>
+                                <span>.JPG, .HEIC, .MP4, .MOV</span>
+                                <span>Local Only</span>
+                            </div>
+
+                            <span class="button button-gold catalog-btn">
+                                View Details &amp; Download →
+                            </span>
+                        </div>
+
+                        <div class="catalog-thumb motion-tilt">
+                            <div class="thumb-icon-box">
+                                <img src="./assets/logomu.png" alt="MomentMu" class="app-logo">
+                            </div>
+                            <span class="thumb-caption">MomentMu</span>
+                        </div>
+                    </a>
+
+                    <!-- CARD 2: HEIC2JPG PRO -->
+                    <a href="heic2jpg-pro.html"
+                       class="catalog-card glass-panel motion-card hero-anim"
+                       data-category="converter utility"
+                       data-keywords="heic2jpg pro batch heic jpg image converter drag drop metadata">
+                        <div class="catalog-card-body">
+                            <div class="catalog-badges">
+                                <span class="cat-badge">⊞ WINDOWS 10/11</span>
+                                <span class="cat-badge">v1.0 • STABLE</span>
+                            </div>
+
+                            <h2>HEIC2JPG Pro</h2>
+                            <div class="catalog-card-sub">Batch HEIC to JPG Converter</div>
+
+                            <p>
+                                Convert HEIC images to compatible JPG formats with drag-and-drop batch support, instant image preview, and metadata preservation.
+                            </p>
+
+                            <div class="catalog-tags">
+                                <span>Batch Support</span>
+                                <span>Drag &amp; Drop</span>
+                                <span>Metadata Preserved</span>
+                            </div>
+
+                            <span class="button button-gold catalog-btn">
+                                View Details &amp; Download →
+                            </span>
+                        </div>
+
+                        <div class="catalog-thumb motion-tilt">
+                            <div class="thumb-icon-box">
+                                <img src="./assets/heic2jpg-logo.png" alt="HEIC2JPG Pro" class="app-logo">
+                            </div>
+                            <span class="thumb-caption">HEIC2JPG Pro</span>
+                        </div>
+                    </a>
+
+                    <!-- CARD 3: UPCOMING RELEASE -->
+                    <div class="catalog-card catalog-card-upcoming glass-panel hero-anim"
+                         data-category="upcoming"
+                         data-keywords="upcoming release next tool development">
+                        <div class="catalog-card-body">
+                            <div class="catalog-badges">
+                                <span class="cat-badge">UPCOMING RELEASE</span>
+                            </div>
+
+                            <h2>Next Tool in Development</h2>
+                        </div>
+
+                        <div class="catalog-thumb upcoming-thumb">
+                            <span>✦ Under Development</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EMPTY SEARCH STATE -->
+                <div class="catalog-empty glass-panel" id="catalogEmpty" hidden>
+                    <strong>No applications found</strong>
+                    <p>Try clearing the search input or switching back to "All Products".</p>
+                </div>
             </div>
-        </article>
+        </section>
+    </main>
 
-    </div>
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>BGSoft Studio</strong>
+                — Smart Software. Simple Solutions.
+            </div>
+            <div>
+                © <span id="year"></span> BGSoft Studio. All rights reserved.
+            </div>
+        </div>
+    </footer>
 
-</main>
+    <!-- CDN LIBRARIES: LENIS, GSAP + SCROLLTRIGGER -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-<section class="cta">
-    <h2>Looking for a Practical Software Solution?</h2>
-
-    <p>
-        Get in touch with BGSoft Studio for product
-        information and inquiries.
-    </p>
-
-    <a href="contact.html" class="button">
-        Contact Us
-    </a>
-</section>
-
-<footer>
-    <p>
-        © <span id="year"></span>
-        <strong>BGSoft Studio</strong>.
-        All Rights Reserved.
-    </p>
-
-    <p>Smart Software. Simple Solutions.</p>
-</footer>
-
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-</script>
+    <script src="script.js"></script>
 
 </body>
 </html>
